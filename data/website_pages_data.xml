@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Registers the controller-rendered Sejarah/Stakeholder pages as
+         proper website.page records, so content editors find them under
+         Website > Site > Pages (with the usual Publish toggle and "Edit"
+         button) instead of needing a developer to know the URL exists. -->
+    <record id="page_sejarah_page" model="website.page">
+        <field name="url">/stargate/sejarah</field>
+        <field name="view_id" ref="page_sejarah"/>
+        <field name="is_published">True</field>
+        <field name="website_meta_description">Sejarah PT Stargate Pasific Resource.</field>
+    </record>
+
+    <record id="page_stakeholder_page" model="website.page">
+        <field name="url">/stargate/stakeholder</field>
+        <field name="view_id" ref="page_stakeholder"/>
+        <field name="is_published">True</field>
+        <field name="website_meta_description">Stakeholder PT Stargate Pasific Resource.</field>
+    </record>
+</odoo>

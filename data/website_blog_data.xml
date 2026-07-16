@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Two main blogs required by the PRD: PPM and CSR -->
+    <record id="blog_ppm" model="blog.blog">
+        <field name="name">PPM</field>
+        <field name="subtitle">Program Pengembangan Masyarakat</field>
+    </record>
+
+    <record id="blog_csr" model="blog.blog">
+        <field name="name">CSR</field>
+        <field name="subtitle">Corporate Social Responsibility</field>
+    </record>
+
+    <!-- Blog Tags used as PPM sub-categories (dropdown submenu) -->
+    <record id="blog_tag_pendidikan" model="blog.tag"><field name="name">Pendidikan</field></record>
+    <record id="blog_tag_kesehatan" model="blog.tag"><field name="name">Kesehatan</field></record>
+    <record id="blog_tag_pendapatan_riil" model="blog.tag"><field name="name">Pendapatan Riil</field></record>
+    <record id="blog_tag_kemandirian_ekonomi" model="blog.tag"><field name="name">Kemandirian Ekonomi</field></record>
+    <record id="blog_tag_sosial_budaya" model="blog.tag"><field name="name">Sosial Budaya</field></record>
+    <record id="blog_tag_lingkungan" model="blog.tag"><field name="name">Lingkungan</field></record>
+    <record id="blog_tag_kelembagaan" model="blog.tag"><field name="name">Kelembagaan</field></record>
+    <record id="blog_tag_infrastruktur" model="blog.tag"><field name="name">Infrastruktur</field></record>
+
+</odoo>

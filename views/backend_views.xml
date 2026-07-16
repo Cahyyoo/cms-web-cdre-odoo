@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ -->
+    <!-- Artikel PPM/CSR (blog.post) - website_blog ships NO backend   -->
+    <!-- tree/form view at all for individual posts (only for the      -->
+    <!-- blog.blog container); articles can otherwise only be written  -->
+    <!-- through the frontend Website Builder editor. These views let  -->
+    <!-- non-technical staff edit title/content/tags/publish from a    -->
+    <!-- normal backend form instead.                                  -->
+    <!-- ============================================================ -->
+    <record id="view_stargate_blog_post_tree" model="ir.ui.view">
+        <field name="name">stargate_web.blog.post.tree</field>
+        <field name="model">blog.post</field>
+        <field name="arch" type="xml">
+            <tree string="Artikel">
+                <field name="name"/>
+                <field name="blog_id"/>
+                <field name="author_id"/>
+                <field name="post_date"/>
+                <field name="visits"/>
+                <field name="website_published" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stargate_blog_post_form" model="ir.ui.view">
+        <field name="name">stargate_web.blog.post.form</field>
+        <field name="model">blog.post</field>
+        <field name="arch" type="xml">
+            <form string="Artikel">
+                <sheet>
+                    <widget name="web_ribbon" title="Published" bg_color="text-bg-success" invisible="not website_published"/>
+                    <widget name="web_ribbon" title="Unpublished" bg_color="text-bg-danger" invisible="website_published"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Judul Artikel"/></h1>
+                        <field name="subtitle" placeholder="Sub judul (opsional)"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="blog_id"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                            <field name="author_id"/>
+                        </group>
+                        <group>
+                            <field name="post_date"/>
+                            <field name="website_published" widget="boolean_toggle"/>
+                            <field name="visits" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Konten">
+                            <field name="content" widget="html" options="{'style-inline': true}"/>
+                        </page>
+                        <page string="Ringkasan (Teaser)">
+                            <field name="teaser_manual" nolabel="1" placeholder="Ringkasan singkat yang tampil di daftar artikel. Kosongkan untuk mengambil otomatis dari awal isi konten."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Testimonial -->
+    <!-- ============================================================ -->
+    <record id="view_stargate_testimonial_tree" model="ir.ui.view">
+        <field name="name">stargate_web.testimonial.tree</field>
+        <field name="model">stargate_web.testimonial</field>
+        <field name="arch" type="xml">
+            <tree string="Testimonial">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="title"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stargate_testimonial_form" model="ir.ui.view">
+        <field name="name">stargate_web.testimonial.form</field>
+        <field name="model">stargate_web.testimonial</field>
+        <field name="arch" type="xml">
+            <form string="Testimonial">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Nama Tokoh"/></h1>
+                        <field name="title" placeholder="Jabatan"/>
+                    </div>
+                    <group>
+                        <field name="quote"/>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stargate_testimonial" model="ir.actions.act_window">
+        <field name="name">Testimonial</field>
+        <field name="res_model">stargate_web.testimonial</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tambahkan testimonial baru</p></field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Struktural -->
+    <!-- ============================================================ -->
+    <record id="view_stargate_struktural_tree" model="ir.ui.view">
+        <field name="name">stargate_web.struktural.tree</field>
+        <field name="model">stargate_web.struktural</field>
+        <field name="arch" type="xml">
+            <tree string="Struktural">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="position"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stargate_struktural_form" model="ir.ui.view">
+        <field name="name">stargate_web.struktural.form</field>
+        <field name="model">stargate_web.struktural</field>
+        <field name="arch" type="xml">
+            <form string="Struktural">
+                <sheet>
+                    <field name="photo" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Nama Staff"/></h1>
+                        <field name="position" placeholder="Jabatan"/>
+                    </div>
+                    <group>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stargate_struktural" model="ir.actions.act_window">
+        <field name="name">Struktural</field>
+        <field name="res_model">stargate_web.struktural</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tambahkan staff External Relation</p></field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Binaan Category -->
+    <!-- ============================================================ -->
+    <record id="view_stargate_binaan_category_tree" model="ir.ui.view">
+        <field name="name">stargate_web.binaan.category.tree</field>
+        <field name="model">stargate_web.binaan.category</field>
+        <field name="arch" type="xml">
+            <tree string="Kategori Binaan">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="product_count"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stargate_binaan_category_form" model="ir.ui.view">
+        <field name="name">stargate_web.binaan.category.form</field>
+        <field name="model">stargate_web.binaan.category</field>
+        <field name="arch" type="xml">
+            <form string="Kategori Binaan">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Nama Kelompok Binaan"/></h1>
+                    </div>
+                    <group>
+                        <field name="description"/>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                    </group>
+                    <notebook>
+                        <page string="Produk">
+                            <field name="product_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="flavor"/>
+                                    <field name="wa_number"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stargate_binaan_category" model="ir.actions.act_window">
+        <field name="name">Kategori Binaan</field>
+        <field name="res_model">stargate_web.binaan.category</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tambahkan kelompok UMKM binaan</p></field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Binaan Product -->
+    <!-- ============================================================ -->
+    <record id="view_stargate_binaan_product_tree" model="ir.ui.view">
+        <field name="name">stargate_web.binaan.product.tree</field>
+        <field name="model">stargate_web.binaan.product</field>
+        <field name="arch" type="xml">
+            <tree string="Produk Binaan">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="binaan_category_id"/>
+                <field name="flavor"/>
+                <field name="wa_number"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stargate_binaan_product_form" model="ir.ui.view">
+        <field name="name">stargate_web.binaan.product.form</field>
+        <field name="model">stargate_web.binaan.product</field>
+        <field name="arch" type="xml">
+            <form string="Produk Binaan">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Nama Produk"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="binaan_category_id"/>
+                            <field name="flavor"/>
+                            <field name="wa_number"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stargate_binaan_product" model="ir.actions.act_window">
+        <field name="name">Produk Binaan</field>
+        <field name="res_model">stargate_web.binaan.product</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tambahkan produk UMKM binaan</p></field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Gallery (Souvenir & Penghargaan) -->
+    <!-- ============================================================ -->
+    <record id="view_stargate_gallery_tree" model="ir.ui.view">
+        <field name="name">stargate_web.gallery.tree</field>
+        <field name="model">stargate_web.gallery</field>
+        <field name="arch" type="xml">
+            <tree string="Galeri">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="period"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stargate_gallery_form" model="ir.ui.view">
+        <field name="name">stargate_web.gallery.form</field>
+        <field name="model">stargate_web.gallery</field>
+        <field name="arch" type="xml">
+            <form string="Galeri">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Judul"/></h1>
+                    </div>
+                    <group>
+                        <field name="type"/>
+                        <field name="period" invisible="type != 'souvenir'"/>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stargate_gallery_souvenir" model="ir.actions.act_window">
+        <field name="name">Souvenir</field>
+        <field name="res_model">stargate_web.gallery</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('type', '=', 'souvenir')]</field>
+        <field name="context">{'default_type': 'souvenir'}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tambahkan paket souvenir</p></field>
+    </record>
+
+    <record id="action_stargate_gallery_penghargaan" model="ir.actions.act_window">
+        <field name="name">Penghargaan</field>
+        <field name="res_model">stargate_web.gallery</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('type', '=', 'penghargaan')]</field>
+        <field name="context">{'default_type': 'penghargaan'}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tambahkan sertifikat/piagam penghargaan</p></field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Artikel PPM / CSR (shortcuts onto website_blog's own model, so -->
+    <!-- editors have one place to manage everything that shows up on   -->
+    <!-- the website instead of hunting for Website > Blogs).           -->
+    <!-- ============================================================ -->
+    <record id="action_stargate_blog_ppm" model="ir.actions.act_window">
+        <field name="name">Artikel PPM</field>
+        <field name="res_model">blog.post</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain" eval="[('blog_id', '=', ref('stargate_web.blog_ppm'))]"/>
+        <field name="context" eval="{'default_blog_id': ref('stargate_web.blog_ppm')}"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tulis artikel PPM baru</p></field>
+    </record>
+
+    <record id="action_stargate_blog_csr" model="ir.actions.act_window">
+        <field name="name">Artikel CSR</field>
+        <field name="res_model">blog.post</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain" eval="[('blog_id', '=', ref('stargate_web.blog_csr'))]"/>
+        <field name="context" eval="{'default_blog_id': ref('stargate_web.blog_csr')}"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tulis artikel CSR baru</p></field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Sejarah / Stakeholder - static pages, content is edited in    -->
+    <!-- place via the Website Builder. These just open the published  -->
+    <!-- page in a new tab; click "Edit" there to change the content.  -->
+    <!-- ============================================================ -->
+    <record id="action_stargate_edit_sejarah" model="ir.actions.act_url">
+        <field name="name">Sejarah (buka &amp; Edit di Website)</field>
+        <field name="url">/stargate/sejarah</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_stargate_edit_stakeholder" model="ir.actions.act_url">
+        <field name="name">Stakeholder (buka &amp; Edit di Website)</field>
+        <field name="url">/stargate/stakeholder</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Menu -->
+    <!-- ============================================================ -->
+    <menuitem id="menu_stargate_web_root" name="Stargate Web" sequence="20" groups="stargate_web.group_stargate_web_editor"/>
+
+    <menuitem id="menu_stargate_web_home" name="Beranda" parent="menu_stargate_web_root" sequence="10"/>
+    <menuitem id="menu_stargate_testimonial" name="Testimonial" parent="menu_stargate_web_home" action="action_stargate_testimonial" sequence="10"/>
+
+    <menuitem id="menu_stargate_web_profile" name="Profil Perusahaan" parent="menu_stargate_web_root" sequence="20"/>
+    <menuitem id="menu_stargate_struktural" name="Struktural" parent="menu_stargate_web_profile" action="action_stargate_struktural" sequence="10"/>
+    <menuitem id="menu_stargate_sejarah" name="Sejarah" parent="menu_stargate_web_profile" action="action_stargate_edit_sejarah" sequence="20"/>
+    <menuitem id="menu_stargate_stakeholder" name="Stakeholder" parent="menu_stargate_web_profile" action="action_stargate_edit_stakeholder" sequence="30"/>
+
+    <menuitem id="menu_stargate_web_artikel" name="Artikel (PPM/CSR)" parent="menu_stargate_web_root" sequence="25"/>
+    <menuitem id="menu_stargate_blog_ppm" name="PPM" parent="menu_stargate_web_artikel" action="action_stargate_blog_ppm" sequence="10"/>
+    <menuitem id="menu_stargate_blog_csr" name="CSR" parent="menu_stargate_web_artikel" action="action_stargate_blog_csr" sequence="20"/>
+
+    <menuitem id="menu_stargate_web_binaan" name="Binaan (UMKM)" parent="menu_stargate_web_root" sequence="30"/>
+    <menuitem id="menu_stargate_binaan_category" name="Kategori Binaan" parent="menu_stargate_web_binaan" action="action_stargate_binaan_category" sequence="10"/>
+    <menuitem id="menu_stargate_binaan_product" name="Produk Binaan" parent="menu_stargate_web_binaan" action="action_stargate_binaan_product" sequence="20"/>
+
+    <menuitem id="menu_stargate_web_gallery" name="Galeri" parent="menu_stargate_web_root" sequence="40"/>
+    <menuitem id="menu_stargate_gallery_souvenir" name="Souvenir" parent="menu_stargate_web_gallery" action="action_stargate_gallery_souvenir" sequence="10"/>
+    <menuitem id="menu_stargate_gallery_penghargaan" name="Penghargaan" parent="menu_stargate_web_gallery" action="action_stargate_gallery_penghargaan" sequence="20"/>
+
+</odoo>

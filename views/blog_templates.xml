@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Show view count (eye icon) next to the post title on the full post page.
+         Note: blog_post.post_date is only rendered by the optional (inactive by
+         default) opt_blog_post_regular_cover sub-view, so it isn't a safe xpath
+         target on website_blog.blog_post_complete itself; o_wblog_post_subtitle
+         is always present in the base arch. -->
+    <template id="blog_post_complete_view_count" inherit_id="website_blog.blog_post_complete" name="Stargate - View Count on Post">
+        <xpath expr="//div[@id='o_wblog_post_subtitle']" position="after">
+            <div class="small mt-2 o_stargate_post_views">
+                <i class="fa fa-eye me-1"/><t t-esc="blog_post.visits"/>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Inject the Stargate sidebar (Artikel Populer + Statistik Pengunjung) into
+         the blog post detail page, alongside the native tags/archives widgets. -->
+    <template id="blog_post_complete_sidebar" inherit_id="website_blog.blog_post_complete" name="Stargate - Sidebar on Post">
+        <xpath expr="//div[@id='o_wblog_post_sidebar_col']" position="inside">
+            <t t-call="stargate_web.sidebar_popular_articles"/>
+        </xpath>
+    </template>
+
+    <!-- Show view count (eye icon) next to the post date on blog listing cards.
+         The date is rendered by website_blog.post_info (a sub-template called
+         from posts_loop), not by blog_post_short directly. -->
+    <template id="blog_post_short_view_count" inherit_id="website_blog.post_info" name="Stargate - View Count on Listing">
+        <xpath expr="//time[@t-field='blog_post.post_date']" position="after">
+            <span class="ms-2 text-muted o_stargate_post_views">
+                <i class="fa fa-eye me-1"/><t t-esc="blog_post.visits"/>
+            </span>
+        </xpath>
+    </template>
+
+</odoo>

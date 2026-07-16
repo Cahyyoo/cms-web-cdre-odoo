@@ -1,0 +1,374 @@
+// ------------------------------------------------------------------
+// Brand palette - ported from the cms-web-cdre design reference
+// (tailwind.config.ts: brand.DEFAULT/dark/light/accent) so the Odoo
+// site matches it instead of Odoo's default purple theme.
+// ------------------------------------------------------------------
+:root {
+    --stargate-navy: #1591dc;
+    --stargate-navy-dark: #0e6ca6;
+    --stargate-navy-light: #4face3;
+    --stargate-accent: #0ea5e9;
+    --stargate-slate-900: #0f172a;
+    --stargate-slate-500: #64748b;
+    --stargate-slate-100: #f1f5f9;
+}
+
+// Force the site's primary color to the brand blue everywhere, since
+// Odoo's btn-primary/bg-primary/text-primary utilities (blog tag
+// badges, binaan category filters, etc.) are compiled against the
+// default purple theme color and won't follow a --bs-primary
+// redefinition alone.
+.btn-primary {
+    background-color: var(--stargate-navy) !important;
+    border-color: var(--stargate-navy) !important;
+
+    &:hover, &:focus, &:active {
+        background-color: var(--stargate-navy-dark) !important;
+        border-color: var(--stargate-navy-dark) !important;
+    }
+}
+
+.btn-outline-primary {
+    color: var(--stargate-navy) !important;
+    border-color: var(--stargate-navy) !important;
+
+    &:hover, &:focus, &:active {
+        background-color: var(--stargate-navy) !important;
+        color: #fff !important;
+    }
+}
+
+.text-primary { color: var(--stargate-navy) !important; }
+.bg-primary { background-color: var(--stargate-navy) !important; }
+.border-primary { border-color: var(--stargate-navy) !important; }
+
+// Fonts (loaded via Google Fonts in views/frontend_templates.xml#assets_head_fonts).
+body {
+    font-family: 'Inter', var(--bs-body-font-family, sans-serif);
+    color: var(--stargate-slate-900);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', var(--bs-body-font-family, sans-serif);
+    font-weight: 700;
+}
+
+.o_stargate_eyebrow {
+    display: inline-block;
+    color: var(--stargate-navy);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: .06em;
+}
+
+.o_stargate_muted {
+    color: var(--stargate-slate-500) !important;
+}
+
+// ------------------------------------------------------------------
+// Beranda: Hero
+// ------------------------------------------------------------------
+.o_stargate_hero {
+    position: relative;
+    height: 420px;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--stargate-navy-dark);
+    overflow: hidden;
+
+    @media (min-width: 576px) {
+        height: 520px;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+
+        @media (min-width: 576px) {
+            font-size: 3rem;
+        }
+    }
+}
+
+.o_stargate_hero_overlay {
+    position: absolute;
+    inset: 0;
+    background-color: var(--stargate-navy-dark);
+    opacity: .55;
+}
+
+// ------------------------------------------------------------------
+// Beranda: Sambutan + Testimonial
+// ------------------------------------------------------------------
+.o_stargate_welcome {
+    background-color: #fff;
+}
+
+.o_stargate_testimonial_section {
+    background-color: var(--stargate-slate-100);
+}
+
+.o_stargate_testimonial_card {
+    max-width: 720px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
+}
+
+.o_stargate_quote_icon {
+    color: rgba(21, 145, 220, .3);
+}
+
+.o_stargate_testimonial_quote {
+    color: var(--stargate-slate-900);
+}
+
+.o_stargate_testimonial_photo {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+}
+
+.o_stargate_carousel_nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0;
+    background-color: transparent;
+    color: var(--stargate-slate-500);
+
+    &:hover {
+        background-color: #fff;
+    }
+}
+
+#stargate_testimonial_carousel .carousel-indicators {
+    button {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #cbd5e1;
+        opacity: 1;
+        text-indent: unset;
+
+        &.active {
+            background-color: var(--stargate-navy);
+        }
+    }
+}
+
+// ------------------------------------------------------------------
+// Two-column page layout + sidebar
+// ------------------------------------------------------------------
+.o_stargate_narrow_page {
+    max-width: 720px;
+}
+
+.o_stargate_widget_title {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: .8rem;
+    letter-spacing: .04em;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: .5rem;
+}
+
+.o_stargate_popular_thumb {
+    width: 80px;
+    height: 64px;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    background-color: #eee;
+}
+
+.o_stargate_popular_rank {
+    width: 1.2rem;
+    margin-top: .1rem;
+    font-weight: 700;
+    color: var(--stargate-navy-light);
+}
+
+.o_stargate_stat_card {
+    background-color: var(--stargate-navy);
+    color: #fff;
+}
+
+.o_stargate_stat_label {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: rgba(255, 255, 255, .7);
+}
+
+.o_stargate_stat_value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.o_stargate_stat_caption {
+    font-size: .7rem;
+    color: rgba(255, 255, 255, .7);
+}
+
+.o_stargate_ad_banner {
+    aspect-ratio: 3 / 4;
+    background-color: var(--stargate-slate-100);
+
+    img {
+        object-fit: cover;
+    }
+}
+
+// ------------------------------------------------------------------
+// Struktural (Organization Chart)
+// ------------------------------------------------------------------
+.o_stargate_org_item {
+    width: 160px;
+}
+
+.o_stargate_org_photo {
+    width: 128px;
+    height: 128px;
+    object-fit: cover;
+    border: 4px solid rgba(21, 145, 220, .1);
+}
+
+// ------------------------------------------------------------------
+// Binaan: pill filter + product cards
+// ------------------------------------------------------------------
+.o_stargate_pill {
+    display: inline-block;
+    padding: .35rem 1rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 500;
+    text-decoration: none;
+    background-color: var(--stargate-slate-100);
+    color: var(--stargate-slate-500);
+    transition: background-color .15s ease, color .15s ease;
+
+    &:hover {
+        background-color: #e2e8f0;
+        color: var(--stargate-slate-900);
+    }
+
+    &.active {
+        background-color: var(--stargate-navy);
+        color: #fff;
+    }
+}
+
+.o_stargate_product_card,
+.o_stargate_article_card,
+.card.h-100 {
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    transition: transform .2s ease, box-shadow .2s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, .12);
+    }
+}
+
+.o_stargate_product_image {
+    aspect-ratio: 1 / 1;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--stargate-slate-100);
+}
+
+// ------------------------------------------------------------------
+// Souvenir / Penghargaan gallery - masonry grid
+// ------------------------------------------------------------------
+.o_stargate_gallery_grid {
+    column-count: 1;
+    column-gap: 1rem;
+
+    @media (min-width: 576px) {
+        column-count: 2;
+    }
+
+    @media (min-width: 1200px) {
+        column-count: 3;
+    }
+}
+
+.o_stargate_gallery_item {
+    display: inline-block;
+    width: 100%;
+    break-inside: avoid;
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+}
+
+// ------------------------------------------------------------------
+// Blog view count badge (see views/blog_templates.xml) + general blog
+// polish (website_blog's own DOM is left untouched - CSS reskin only).
+// ------------------------------------------------------------------
+.o_stargate_post_views {
+    color: var(--stargate-slate-500);
+}
+
+.o_blog_post_title:hover {
+    color: var(--stargate-navy);
+}
+
+.o_wblog_post .badge.post_link {
+    font-weight: 600;
+}
+
+// ------------------------------------------------------------------
+// Header: topbar (logo + jam + search) - see
+// views/frontend_templates.xml#header_topbar. Desktop only, mirrors
+// Navbar.tsx/Clock.tsx/SearchBar.tsx from the design reference.
+// ------------------------------------------------------------------
+.o_stargate_topbar {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.o_stargate_clock {
+    color: var(--stargate-slate-500);
+    white-space: nowrap;
+}
+
+.o_stargate_search {
+    .form-control {
+        width: 10rem;
+        padding-left: 2rem;
+        background-color: var(--stargate-slate-100);
+        border-color: transparent;
+        transition: width .2s ease;
+
+        &:focus {
+            width: 16rem;
+            background-color: #fff;
+            border-color: var(--stargate-navy);
+            box-shadow: none;
+        }
+    }
+}
+
+.o_stargate_search_icon {
+    position: absolute;
+    left: .75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--stargate-slate-500);
+    font-size: .8rem;
+    pointer-events: none;
+}
+
+// ------------------------------------------------------------------
+// Search results page
+// ------------------------------------------------------------------
+.o_stargate_search_results li a {
+    color: var(--stargate-slate-900);
+
+    &:hover {
+        color: var(--stargate-navy);
+    }
+}

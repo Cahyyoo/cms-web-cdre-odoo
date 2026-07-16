@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================ -->
+    <!-- Custom snippet: Testimonial Slider (Beranda)                     -->
+    <!-- Data-driven from stargate_web.testimonial. The t-foreach below   -->
+    <!-- is preserved as-is in the page's stored arch when the snippet is -->
+    <!-- dropped by the Website Builder, so the carousel stays dynamic:   -->
+    <!-- any testimonial added/edited later from the backend shows up     -->
+    <!-- automatically without re-editing the page.                      -->
+    <!-- ================================================================ -->
+    <template id="s_testimonial_carousel" name="Stargate Testimonial">
+        <div class="s_stargate_testimonial" data-snippet="s_testimonial_carousel">
+            <t t-set="testimonials" t-value="request.env['stargate_web.testimonial'].sudo().search([])"/>
+            <div t-if="testimonials" id="stargate_testimonial_carousel" class="carousel slide o_stargate_testimonial_card mx-auto text-center rounded-4 p-4 p-sm-5" data-bs-ride="carousel">
+                <i class="fa fa-quote-left fa-2x o_stargate_quote_icon"/>
+                <div class="carousel-inner">
+                    <t t-foreach="testimonials" t-as="testimonial">
+                        <div t-attf-class="carousel-item #{'active' if testimonial_index == 0 else ''}">
+                            <p class="fst-italic mt-3 mb-4 o_stargate_testimonial_quote" t-field="testimonial.quote"/>
+                            <div class="d-flex align-items-center justify-content-center gap-2">
+                                <img t-if="testimonial.image"
+                                     t-attf-src="/web/image/stargate_web.testimonial/#{testimonial.id}/image"
+                                     class="rounded-circle o_stargate_testimonial_photo" alt="Foto"/>
+                                <img t-else=""
+                                     t-attf-src="https://i.pravatar.cc/300?img=#{(testimonial.id % 70) + 1}"
+                                     class="rounded-circle o_stargate_testimonial_photo" alt="Foto"/>
+                                <div class="text-start">
+                                    <div class="fw-semibold small" t-field="testimonial.name"/>
+                                    <cite class="o_stargate_muted small" t-field="testimonial.title"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+                <div t-if="len(testimonials) > 1" class="d-flex align-items-center justify-content-center gap-3 mt-4">
+                    <button class="o_stargate_carousel_nav" type="button" data-bs-target="#stargate_testimonial_carousel" data-bs-slide="prev" aria-label="Sebelumnya">
+                        <i class="fa fa-chevron-left"/>
+                    </button>
+                    <div class="carousel-indicators position-relative m-0">
+                        <t t-foreach="testimonials" t-as="testimonial">
+                            <button type="button" data-bs-target="#stargate_testimonial_carousel"
+                                    t-att-data-bs-slide-to="str(testimonial_index)"
+                                    t-attf-class="#{'active' if testimonial_index == 0 else ''}"/>
+                        </t>
+                    </div>
+                    <button class="o_stargate_carousel_nav" type="button" data-bs-target="#stargate_testimonial_carousel" data-bs-slide="next" aria-label="Berikutnya">
+                        <i class="fa fa-chevron-right"/>
+                    </button>
+                </div>
+            </div>
+            <p t-if="not testimonials" class="text-center o_stargate_muted">Belum ada testimonial.</p>
+        </div>
+    </template>
+
+    <!-- Register the snippet into the Website Builder's "Content" block panel -->
+    <template id="snippets_content_stargate" inherit_id="website.snippets" name="Stargate Snippets Registry">
+        <xpath expr="//div[@id='snippet_content']" position="inside">
+            <t t-snippet="stargate_web.s_testimonial_carousel" t-thumbnail="/stargate_web/static/src/img/s_testimonial_thumb.svg" t-name="Testimonial Stargate"/>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stargate_testimonial_editor,stargate_web.testimonial.editor,model_stargate_web_testimonial,group_stargate_web_editor,1,1,1,1
+access_stargate_struktural_editor,stargate_web.struktural.editor,model_stargate_web_struktural,group_stargate_web_editor,1,1,1,1
+access_stargate_binaan_category_editor,stargate_web.binaan.category.editor,model_stargate_web_binaan_category,group_stargate_web_editor,1,1,1,1
+access_stargate_binaan_product_editor,stargate_web.binaan.product.editor,model_stargate_web_binaan_product,group_stargate_web_editor,1,1,1,1
+access_stargate_gallery_editor,stargate_web.gallery.editor,model_stargate_web_gallery,group_stargate_web_editor,1,1,1,1
+access_stargate_page_visit_editor,stargate_web.page.visit.editor,model_stargate_web_page_visit,group_stargate_web_editor,1,0,0,0
+access_stargate_page_visit_system,stargate_web.page.visit.system,model_stargate_web_page_visit,base.group_system,1,1,1,1
+access_stargate_blog_post_editor,stargate_web.blog.post.editor,website_blog.model_blog_post,group_stargate_web_editor,1,1,1,1

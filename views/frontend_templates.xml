@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================ -->
+    <!-- Fonts (external asset, no local font files hosted yet).          -->
+    <!-- ================================================================ -->
+    <template id="assets_head_fonts" inherit_id="website.layout" name="Stargate - Fonts">
+        <xpath expr="//head" position="inside">
+            <link rel="preconnect" href="https://fonts.googleapis.com"/>
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;family=Inter:wght@400;500&amp;display=swap"/>
+        </xpath>
+    </template>
+
+    <!-- ================================================================ -->
+    <!-- Header: Logo + Jam + Search on their own row above the main menu -->
+    <!-- (PRD section 2 / cms-web-cdre Navbar.tsx). Builds on top of       -->
+    <!-- Odoo's own default header (dropdown menus, mobile header, sign-  -->
+    <!-- in, etc. keep working) instead of replacing it outright.         -->
+    <!-- Desktop only - the mobile hamburger header is untouched.         -->
+    <!-- ================================================================ -->
+    <template id="header_topbar" inherit_id="website.template_header_default" name="Stargate - Header Topbar">
+        <xpath expr="//div[@id='o_main_nav']" position="before">
+            <div class="container o_stargate_topbar d-flex align-items-center justify-content-between flex-wrap gap-2 py-2">
+                <t t-call="website.placeholder_header_brand">
+                    <t t-set="_link_class" t-valuef="me-4"/>
+                </t>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="o_stargate_clock small" data-stargate-clock="1"> </span>
+                    <form action="/search" method="get" class="o_stargate_search position-relative mb-0">
+                        <i class="fa fa-search o_stargate_search_icon"/>
+                        <input type="search" name="q" placeholder="Cari artikel, produk..." class="form-control form-control-sm rounded-pill"/>
+                    </form>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[@id='o_main_nav']/t[@t-call='website.placeholder_header_brand']" position="replace"/>
+        <xpath expr="//div[@id='o_main_nav']//t[@t-call='website.placeholder_header_search_box']" position="replace"/>
+    </template>
+
+    <!-- ================================================================ -->
+    <!-- Beranda (Home) - PRD section 3.A                                 -->
+    <!-- Mirrors the cms-web-cdre design reference: single hero, Sambutan -->
+    <!-- text, testimonial slider. Dropped into website.homepage's empty  -->
+    <!-- #wrap so it stays editable via the Website Builder afterwards.   -->
+    <!-- ================================================================ -->
+    <template id="homepage_content" inherit_id="website.homepage" name="Stargate - Beranda">
+        <xpath expr="//div[@id='wrap']" position="inside">
+            <section class="o_stargate_hero d-flex align-items-center justify-content-center text-center text-white"
+                      style="background-image:url('https://picsum.photos/seed/stargate-hero/1600/900');">
+                <div class="o_stargate_hero_overlay"/>
+                <div class="container position-relative">
+                    <h1 class="fw-bold">PT Stargate Pasific Resource</h1>
+                    <p class="lead mx-auto mb-0" style="max-width: 640px;">
+                        Berkomitmen pada pengembangan program CSR, PPM, dan pemberdayaan UMKM binaan.
+                    </p>
+                </div>
+            </section>
+
+            <section class="o_stargate_welcome py-5">
+                <div class="container text-center" style="max-width: 720px;">
+                    <h2 class="fw-bold">Sambutan</h2>
+                    <p class="mt-3 text-muted">
+                        Selamat datang di portal resmi PT Stargate Pasific Resource. Kami berkomitmen
+                        menjalankan operasional yang berkelanjutan dengan memberikan dampak positif bagi
+                        masyarakat sekitar melalui program CSR dan PPM, serta pemberdayaan UMKM binaan di
+                        wilayah operasional kami.
+                    </p>
+                </div>
+            </section>
+
+            <section class="o_stargate_testimonial_section py-5">
+                <div class="container" style="max-width: 900px;">
+                    <h2 class="text-center fw-bold mb-4">Apa Kata Mereka</h2>
+                    <t t-call="stargate_web.s_testimonial_carousel"/>
+                </div>
+            </section>
+        </xpath>
+    </template>
+
+    <!-- ================================================================ -->
+    <!-- Right Sidebar: Artikel Populer + Statistik Pengunjung + Banner    -->
+    <!-- Self-sufficient: falls back to querying data itself if the       -->
+    <!-- calling page (e.g. website_blog) did not provide popular_articles/-->
+    <!-- visitor_stats through StargateWebsite._get_sidebar_values().     -->
+    <!-- ================================================================ -->
+    <template id="sidebar_popular_articles" name="Stargate - Sidebar Artikel Populer">
+        <t t-set="_popular_posts"
+           t-value="popular_articles if popular_articles is defined else request.env['blog.post'].sudo().search([('website_published', '=', True)], order='visits desc', limit=8)"/>
+        <t t-set="_stats"
+           t-value="visitor_stats if visitor_stats is defined else request.env['stargate_web.page.visit'].sudo().get_stats()"/>
+
+        <aside class="o_stargate_sidebar_col">
+            <section class="mb-4">
+                <h5 class="o_stargate_widget_title mb-3">Artikel Populer</h5>
+                <ol class="list-unstyled o_stargate_popular_list mb-0">
+                    <t t-foreach="_popular_posts" t-as="post">
+                        <li class="d-flex align-items-start mb-3">
+                            <span class="o_stargate_popular_rank flex-shrink-0" t-esc="post_index + 1"/>
+                            <a t-attf-href="/blog/#{post.blog_id.id}/#{slug(post)}"
+                               class="d-flex text-decoration-none text-dark w-100">
+                                <div class="o_stargate_popular_thumb flex-shrink-0 me-2"
+                                     t-attf-style="background-image:url(/web/image/blog.post/#{post.id}/cover_properties);"/>
+                                <div class="min-w-0">
+                                    <span class="d-block small fw-semibold o_stargate_popular_title" t-field="post.name"/>
+                                    <span class="d-block small o_stargate_muted">
+                                        <t t-esc="post.post_date" t-options="{'widget': 'date'}"/>
+                                        <i class="fa fa-eye ms-2 me-1"/><t t-esc="post.visits"/>
+                                    </span>
+                                </div>
+                            </a>
+                        </li>
+                    </t>
+                    <li t-if="not _popular_posts" class="small o_stargate_muted">Belum ada artikel.</li>
+                </ol>
+            </section>
+
+            <section class="mb-4">
+                <div class="o_stargate_stat_card rounded-3 p-3">
+                    <p class="o_stargate_stat_label mb-2">Statistik Pengunjung</p>
+                    <div class="row g-2 text-center">
+                        <div class="col-6">
+                            <div class="o_stargate_stat_value" t-esc="_stats['visits_today']"/>
+                            <div class="o_stargate_stat_caption">Visits Today</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="o_stargate_stat_value" t-esc="_stats['visits_total']"/>
+                            <div class="o_stargate_stat_caption">Visits Total</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="o_stargate_stat_value" t-esc="_stats['hits_today']"/>
+                            <div class="o_stargate_stat_caption">Hits Today</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="o_stargate_stat_value" t-esc="_stats['hits_total']"/>
+                            <div class="o_stargate_stat_caption">Hits Total</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="o_stargate_ad_banner rounded-3 overflow-hidden">
+                    <img src="https://picsum.photos/seed/stargate-banner/600/800" class="w-100 h-100" alt="Banner"/>
+                </div>
+            </section>
+        </aside>
+    </template>
+
+    <!-- ================================================================ -->
+    <!-- Reusable two-column layout: Main Content + Sidebar (Artikel      -->
+    <!-- Populer). Column split (8/4) matches the cms-web-cdre reference. -->
+    <!-- Usage: <t t-call="stargate_web.layout_two_columns"> ...content... </t> -->
+    <!-- ================================================================ -->
+    <template id="layout_two_columns" name="Stargate - Two Column Layout">
+        <div class="container o_stargate_page py-5">
+            <div class="row g-5">
+                <div class="col-lg-8 o_stargate_main_content">
+                    <t t-out="0"/>
+                </div>
+                <div class="col-lg-4 o_stargate_sidebar">
+                    <t t-call="stargate_web.sidebar_popular_articles"/>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ================================================================ -->
+    <!-- Struktural / Organization Chart (External Relation)              -->
+    <!-- Standalone centered page (no sidebar), per design reference.     -->
+    <!-- ================================================================ -->
+    <template id="page_struktural" name="Struktural - External Relation">
+        <t t-call="website.layout">
+            <t t-set="title">Struktural</t>
+            <div class="container o_stargate_page o_stargate_narrow_page py-5 text-center">
+                <h1 class="mb-1">Struktur Organisasi</h1>
+                <p class="o_stargate_muted mb-5">Tim External Relation PT Stargate Pasific Resource.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-4 o_stargate_org_chart">
+                    <t t-foreach="struktural_list" t-as="staff">
+                        <div class="o_stargate_org_item">
+                            <img t-attf-src="/web/image/stargate_web.struktural/#{staff.id}/photo"
+                                 class="rounded-circle mb-2 o_stargate_org_photo" alt="Foto staff"/>
+                            <p class="mb-0 fw-semibold" t-field="staff.name"/>
+                            <p class="o_stargate_muted small" t-field="staff.position"/>
+                        </div>
+                    </t>
+                    <p t-if="not struktural_list" class="o_stargate_muted">Data struktural belum tersedia.</p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ================================================================ -->
+    <!-- Binaan (UMKM) Catalog                                            -->
+    <!-- ================================================================ -->
+    <template id="page_binaan" name="Katalog Binaan (UMKM)">
+        <t t-call="website.layout">
+            <t t-set="title">Binaan</t>
+            <t t-call="stargate_web.layout_two_columns">
+                <header class="mb-4">
+                    <h1 class="mb-1">Binaan UMKM</h1>
+                    <p class="o_stargate_muted">Produk-produk dari kelompok UMKM binaan PT Stargate Pasific Resource.</p>
+                </header>
+
+                <div class="o_stargate_pill_filter mb-4 d-flex flex-wrap gap-2">
+                    <a href="/stargate/binaan"
+                       t-attf-class="o_stargate_pill #{'active' if not current_category else ''}">
+                        Semua Kelompok
+                    </a>
+                    <t t-foreach="categories" t-as="cat">
+                        <a t-attf-href="/stargate/binaan/kategori/#{slug(cat)}"
+                           t-attf-class="o_stargate_pill #{'active' if current_category and current_category.id == cat.id else ''}">
+                            <t t-esc="cat.name"/>
+                        </a>
+                    </t>
+                </div>
+
+                <div class="row g-4 o_stargate_binaan_grid">
+                    <t t-foreach="products" t-as="product">
+                        <div class="col-md-6 col-xl-4">
+                            <article class="o_stargate_product_card h-100 d-flex flex-column rounded-3 overflow-hidden">
+                                <div class="o_stargate_product_image"
+                                     t-attf-style="background-image:url(/web/image/stargate_web.binaan.product/#{product.id}/image);"/>
+                                <div class="p-3 d-flex flex-column flex-grow-1">
+                                    <p class="o_stargate_eyebrow small mb-1" t-field="product.binaan_category_id.name"/>
+                                    <h6 class="mb-1" t-field="product.name"/>
+                                    <p t-if="product.flavor" class="small o_stargate_muted mb-1">
+                                        Varian: <span t-field="product.flavor"/>
+                                    </p>
+                                    <p class="small o_stargate_muted flex-grow-1" t-field="product.description"/>
+                                    <a t-att-href="product.wa_link" target="_blank"
+                                       class="btn btn-success btn-sm rounded-pill mt-2 align-self-start">
+                                        <i class="fa fa-whatsapp me-1"/> Pesan via WA
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
+                    </t>
+                    <p t-if="not products" class="o_stargate_muted">Belum ada produk pada kategori ini.</p>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- ================================================================ -->
+    <!-- Souvenir & Penghargaan (Gallery) - masonry grid                  -->
+    <!-- ================================================================ -->
+    <template id="page_gallery" name="Souvenir / Penghargaan">
+        <t t-call="website.layout">
+            <t t-set="title">Souvenir / Penghargaan</t>
+            <t t-call="stargate_web.layout_two_columns">
+                <header class="mb-4">
+                    <h1 class="mb-0">
+                        <t t-esc="'Souvenir' if gallery_type == 'souvenir' else 'Penghargaan'"/>
+                    </h1>
+                </header>
+                <div class="o_stargate_gallery_grid">
+                    <t t-foreach="gallery_items" t-as="item">
+                        <figure class="o_stargate_gallery_item rounded-3 overflow-hidden mb-4">
+                            <img t-attf-src="/web/image/stargate_web.gallery/#{item.id}/image" class="w-100" alt="Galeri"/>
+                            <figcaption class="p-3">
+                                <p class="mb-0 fw-medium" t-field="item.name"/>
+                                <p t-if="item.period and gallery_type == 'souvenir'" class="small o_stargate_muted mb-0">
+                                    <span t-field="item.period"/>
+                                </p>
+                            </figcaption>
+                        </figure>
+                    </t>
+                </div>
+                <p t-if="not gallery_items" class="o_stargate_muted">Belum ada data.</p>
+            </t>
+        </t>
+    </template>
+
+    <!-- ================================================================ -->
+    <!-- Sejarah (static content example)                                 -->
+    <!-- Standalone narrow page (no sidebar), per design reference.       -->
+    <!-- ================================================================ -->
+    <template id="page_sejarah" name="Sejarah">
+        <t t-call="website.layout">
+            <t t-set="title">Sejarah</t>
+            <div class="container o_stargate_narrow_page py-5">
+                <h1 class="mb-4">Sejarah Perusahaan</h1>
+                <div class="o_stargate_sejarah_content">
+                    <p class="o_stargate_muted">
+                        Konten sejarah perusahaan tahun ke tahun dapat dikelola melalui
+                        Website Page Builder standar Odoo (drag-and-drop Text Block, Image,
+                        Timeline snippet), atau diisi statis di sini sesuai kebutuhan.
+                    </p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ================================================================ -->
+    <!-- Stakeholder (static content example)                             -->
+    <!-- Standalone narrow page (no sidebar), per design reference.       -->
+    <!-- ================================================================ -->
+    <template id="page_stakeholder" name="Stakeholder">
+        <t t-call="website.layout">
+            <t t-set="title">Stakeholder</t>
+            <div class="container o_stargate_narrow_page py-5">
+                <h1 class="mb-4">Stakeholder</h1>
+                <div class="o_stargate_stakeholder_content">
+                    <p class="o_stargate_muted">
+                        Daftar stakeholder dapat dikelola melalui Website Page Builder standar
+                        Odoo (Text Block / Image Gallery snippet) tanpa memerlukan model kustom.
+                    </p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ================================================================ -->
+    <!-- Search results (navbar search bar target)                       -->
+    <!-- ================================================================ -->
+    <template id="page_search" name="Stargate - Hasil Pencarian">
+        <t t-call="website.layout">
+            <t t-set="title">Hasil Pencarian</t>
+            <div class="container o_stargate_narrow_page py-5">
+                <h1 class="mb-4">Hasil pencarian untuk &#8220;<t t-esc="query"/>&#8221;</h1>
+                <ul t-if="results" class="list-unstyled o_stargate_search_results">
+                    <t t-foreach="results" t-as="post">
+                        <li class="py-3 border-bottom">
+                            <a t-attf-href="/blog/#{post.blog_id.id}/#{slug(post)}" class="fw-medium text-decoration-none" t-field="post.name"/>
+                            <p class="small o_stargate_muted mb-0">
+                                <t t-esc="post.post_date" t-options="{'widget': 'date'}"/>
+                            </p>
+                        </li>
+                    </t>
+                </ul>
+                <p t-if="not results" class="o_stargate_muted">Tidak ada hasil ditemukan.</p>
+            </div>
+        </t>
+    </template>
+
+</odoo>

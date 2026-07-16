@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+        Main horizontal navbar per PRD section 2:
+        Beranda, Sejarah, Struktural, PPM (dropdown), CSR, Binaan (dropdown),
+        Souvenir, Penghargaan, Stakeholder.
+
+        NOTE: Odoo's 'website' module already creates a default "Home" menu
+        item on installation. After installing stargate_web, remove/disable
+        the duplicate default entry from Website > Configuration > Menus if
+        needed, keeping this module's "Beranda" item.
+
+        NOTE: the top-level items below deliberately do NOT use
+        ref="website.main_menu" as their parent - that external ID is only
+        the generic template root used when a brand new website is created.
+        An already-existing website (like the one installed here) has its
+        own per-website copy of that menu tree (website.menu_id), which is
+        what actually gets rendered - attaching to website.main_menu directly
+        silently orphans these entries. Resolve the real root at load time
+        via website.default_website's own menu_id instead.
+    -->
+
+    <record id="menu_beranda" model="website.menu">
+        <field name="name">Beranda</field>
+        <field name="url">/</field>
+        <field name="parent_id" eval="obj().env['website'].browse(ref('website.default_website')).menu_id.id"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="menu_sejarah" model="website.menu">
+        <field name="name">Sejarah</field>
+        <field name="url">/stargate/sejarah</field>
+        <field name="parent_id" eval="obj().env['website'].browse(ref('website.default_website')).menu_id.id"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="menu_struktural" model="website.menu">
+        <field name="name">Struktural</field>
+        <field name="url">/stargate/struktural</field>
+        <field name="parent_id" eval="obj().env['website'].browse(ref('website.default_website')).menu_id.id"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- PPM dropdown -->
+    <record id="menu_ppm_root" model="website.menu">
+        <field name="name">PPM</field>
+        <field name="url" eval="'/blog/%d' % ref('blog_ppm')"/>
+        <field name="parent_id" eval="obj().env['website'].browse(ref('website.default_website')).menu_id.id"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="menu_ppm_pendidikan" model="website.menu">
+        <field name="name">Pendidikan</field>
+        <field name="url" eval="'/blog/%d/tag/Pendidikan' % ref('blog_ppm')"/>
+        <field name="parent_id" ref="menu_ppm_root"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="menu_ppm_kesehatan" model="website.menu">
+        <field name="name">Kesehatan</field>
+        <field name="url" eval="'/blog/%d/tag/Kesehatan' % ref('blog_ppm')"/>
+        <field name="parent_id" ref="menu_ppm_root"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="menu_ppm_pendapatan_riil" model="website.menu">
+        <field name="name">Pendapatan Riil</field>
+        <field name="url" eval="'/blog/%d/tag/Pendapatan Riil' % ref('blog_ppm')"/>
+        <field name="parent_id" ref="menu_ppm_root"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="menu_ppm_kemandirian_ekonomi" model="website.menu">
+        <field name="name">Kemandirian Ekonomi</field>
+        <field name="url" eval="'/blog/%d/tag/Kemandirian Ekonomi' % ref('blog_ppm')"/>
+        <field name="parent_id" ref="menu_ppm_root"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">40</field>
+    </record>
+    <record id="menu_ppm_sosial_budaya" model="website.menu">
+        <field name="name">Sosial Budaya</field>
+        <field name="url" eval="'/blog/%d/tag/Sosial Budaya' % ref('blog_ppm')"/>
+        <field name="parent_id" ref="menu_ppm_root"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">50</field>
+    </record>
+    <record id="menu_ppm_lingkungan" model="website.menu">
+        <field name="name">Lingkungan</field>
+        <field name="url" eval="'/blog/%d/tag/Lingkungan' % ref('blog_ppm')"/>
+        <field name="parent_id" ref="menu_ppm_root"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">60</field>
+    </record>
+    <record id="menu_ppm_kelembagaan" model="website.menu">
+        <field name="name">Kelembagaan</field>
+        <field name="url" eval="'/blog/%d/tag/Kelembagaan' % ref('blog_ppm')"/>
+        <field name="parent_id" ref="menu_ppm_root"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">70</field>
+    </record>
+    <record id="menu_ppm_infrastruktur" model="website.menu">
+        <field name="name">Infrastruktur</field>
+        <field name="url" eval="'/blog/%d/tag/Infrastruktur' % ref('blog_ppm')"/>
+        <field name="parent_id" ref="menu_ppm_root"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">80</field>
+    </record>
+
+    <record id="menu_csr" model="website.menu">
+        <field name="name">CSR</field>
+        <field name="url" eval="'/blog/%d' % ref('blog_csr')"/>
+        <field name="parent_id" eval="obj().env['website'].browse(ref('website.default_website')).menu_id.id"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">50</field>
+    </record>
+
+    <!--
+        Binaan dropdown: the parent entry is static, but its children (one per
+        kelompok binaan / stargate_web.binaan.category) are generated and kept
+        in sync automatically by StargateBinaanCategory in models/stargate_binaan.py
+        (create/write/unlink override), since that list is fully data-driven.
+    -->
+    <record id="menu_binaan_root" model="website.menu">
+        <field name="name">Binaan</field>
+        <field name="url">/stargate/binaan</field>
+        <field name="parent_id" eval="obj().env['website'].browse(ref('website.default_website')).menu_id.id"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">60</field>
+    </record>
+
+    <record id="menu_souvenir" model="website.menu">
+        <field name="name">Souvenir</field>
+        <field name="url">/stargate/souvenir</field>
+        <field name="parent_id" eval="obj().env['website'].browse(ref('website.default_website')).menu_id.id"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">70</field>
+    </record>
+
+    <record id="menu_penghargaan" model="website.menu">
+        <field name="name">Penghargaan</field>
+        <field name="url">/stargate/penghargaan</field>
+        <field name="parent_id" eval="obj().env['website'].browse(ref('website.default_website')).menu_id.id"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">80</field>
+    </record>
+
+    <record id="menu_stakeholder" model="website.menu">
+        <field name="name">Stakeholder</field>
+        <field name="url">/stargate/stakeholder</field>
+        <field name="parent_id" eval="obj().env['website'].browse(ref('website.default_website')).menu_id.id"/>
+        <field name="website_id" ref="website.default_website"/>
+        <field name="sequence">90</field>
+    </record>
+
+</odoo>
